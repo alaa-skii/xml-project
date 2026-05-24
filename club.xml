@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<club nom="Info_Tech"> 
+    <!--categories--> 
+
+  <categories> 
+    <categorie id="C1" libelle="Intelligence Artificielle"/> 
+    <categorie id="C2" libelle="Developpement Web"/> 
+    <categorie id="C3" libelle="Securite Informatique"/> 
+  </categories> 
+  
+  <!--memberes--> 
+  <membres> 
+    <membre id="M001" categorieRef="C1"> 
+      <nom>benali</nom> 
+      <prenom>Ahmed</prenom> 
+      <email>a.benali@club.dz</email> 
+    </membre> 
+    <membre id="M002" categorieRef="C1"> 
+      <nom>Khelif</nom> 
+      <prenom>Sara</prenom>
+       <email>s.khelif@club.dz</email> 
+    </membre> 
+    <membre id="M003" categorieRef="C2"> 
+      <nom>chekat</nom> 
+      <prenom>aymen</prenom>
+       <email>aymen@club.dz</email> 
+    </membre> 
+    <membre id="M004" categorieRef="C2"> 
+      <nom>boshtata</nom> 
+      <prenom>sohaib</prenom>
+       <email>souhaib@club.dz</email> 
+    </membre> 
+    <membre id="M005" categorieRef="C2"> 
+      <nom>bensali</nom> 
+      <prenom>salim</prenom>
+       <email>salim@club.dz</email> 
+    </membre> 
+    <membre id="M006" categorieRef="C3"> 
+      <nom>hamida</nom> 
+      <prenom>hocine</prenom>
+       <email>hocine@club.dz</email> 
+    </membre> 
+    <membre id="M007" categorieRef="C3"> 
+      <nom>shbal</nom> 
+      <prenom>akram</prenom>
+       <email>akram@club.dz</email> 
+    </membre> 
+    <membre id="M008" categorieRef="C3"> 
+      <nom>tomati</nom> 
+      <prenom>abdelrahman</prenom>
+       <email>abdelrahman@club.dz</email> 
+    </membre> 
+    <membre id="M009" categorieRef="C1"> 
+      <nom>boulcina</nom> 
+      <prenom>mohamed</prenom>
+       <email>mohamed@club.dz</email> 
+    </membre>
+     
+  </membres> 
+  
+  <!-- concoours --> 
+  <concours> 
+    <concour id="CO1" categorieRef="C1" 
+              date="2025-04-15" coefficient="2.5"> 
+      <titre>Concours IA  Printemps 2025</titre> 
+      <participants> 
+        <participant membreRef="M001"> 
+          <complexite>85</complexite>       <!-- score algo /100 --> 
+          <tempsExecution>120</tempsExecution><!-- ms --> 
+          <!-- score = (85 + 120) * 1.5 = 307.5 --> 
+        </participant> 
+        <participant membreRef="M002"> 
+          <complexite>24</complexite>       <!-- score algo /100 --> 
+          <tempsExecution>90</tempsExecution><!-- ms --> 
+          <!-- score = (85 + 120) * 1.5 = 307.5 --> 
+        </participant> 
+        <participant membreRef="M009"> 
+          <complexite>19</complexite>       <!-- score algo /100 --> 
+          <tempsExecution>50</tempsExecution><!-- ms --> 
+          <!-- score = (85 + 120) * 1.5 = 307.5 --> 
+        </participant> 
+      </participants> 
+    </concour> 
+   
+<concour id="CO2" categorieRef="C2" 
+              date="2026-03-15" coefficient="1.5"> 
+      <titre>Concours Developpement Web Printemps 2026</titre> 
+      <participants> 
+        <participant membreRef="M003"> 
+          <complexite>90</complexite>       <!-- score algo /100 --> 
+          <tempsExecution>60</tempsExecution><!-- ms --> 
+          <!-- score = (85 + 120) * 1.5 = 307.5 --> 
+        </participant> 
+         <participant membreRef="M004"> 
+          <complexite>99</complexite>       <!-- score algo /100 --> 
+          <tempsExecution>70</tempsExecution><!-- ms --> 
+          <!-- score = (85 + 120) * 1.5 = 307.5 --> 
+        </participant> 
+         <participant membreRef="M005"> 
+          <complexite>10</complexite>       <!-- score algo /100 --> 
+          <tempsExecution>160</tempsExecution><!-- ms --> 
+          <!-- score = (85 + 120) * 1.5 = 307.5 --> 
+        </participant> 
+      </participants> 
+    </concour> 
+    <concour id="CO3" categorieRef="C3" 
+              date="2026-04-03" coefficient="2.5"> 
+      <titre>Concours Securite Informatique Printemps 2025</titre> 
+      <participants> 
+        
+         <participant membreRef="M006"> 
+          <complexite>77</complexite>       <!-- score algo /100 --> 
+          <tempsExecution>110</tempsExecution><!-- ms --> 
+          <!-- score = (85 + 120) * 1.5 = 307.5 --> 
+        </participant> 
+         <participant membreRef="M007"> 
+          <complexite>96</complexite>       <!-- score algo /100 --> 
+          <tempsExecution>115</tempsExecution><!-- ms --> 
+          <!-- score = (85 + 120) * 1.5 = 307.5 --> 
+        </participant> 
+         <participant membreRef="M008"> 
+          <complexite>54</complexite>       <!-- score algo /100 --> 
+          <tempsExecution>40</tempsExecution><!-- ms --> 
+          <!-- score = (85 + 120) * 1.5 = 307.5 --> 
+        </participant> 
+      </participants> 
+    </concour> 
+  </concours> 
+  
+</club> 

@@ -1,0 +1,142 @@
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+<!--contraints types in elements in the root -->
+
+<xs:simpleType name="categorieId">
+
+<xs:restriction base="xs:ID">
+<xs:pattern value="C[0-9]+"/>
+</xs:restriction>
+</xs:simpleType>
+
+
+<xs:simpleType name="membreId">
+
+<xs:restriction base="xs:ID">
+<xs:pattern value="M[0-9]{3}" />
+</xs:restriction>
+</xs:simpleType>
+
+
+<xs:simpleType name="concourId">
+
+<xs:restriction base="xs:ID">
+<xs:pattern value="CO[0-9]+" />
+</xs:restriction>
+</xs:simpleType>
+
+
+<xs:simpleType name="coefficient">
+
+<xs:restriction base="xs:decimal">
+<xs:minExclusive value="0" /><!--exclusive (nmber<number)-->
+</xs:restriction>
+</xs:simpleType>
+
+
+<xs:simpleType name="complexite">
+
+<xs:restriction base="xs:decimal">
+<xs:minInclusive value="0" />
+<xs:maxInclusive value="100" />
+</xs:restriction>
+</xs:simpleType>
+
+
+<xs:simpleType name="tempExecut">
+
+<xs:restriction base="xs:decimal">
+<xs:minExclusive value="0" /><!--exclusive (nmber<number)-->
+</xs:restriction>
+</xs:simpleType>
+
+
+<xs:simpleType name="email">
+
+<xs:restriction base="xs:string">
+<xs:pattern value=".+@.+" /><!--+ mean symbol or plus not just 1-->
+</xs:restriction>
+</xs:simpleType>
+
+
+<xs:simpleType name="attributs">
+
+    <xs:restriction base="xs:string">
+      <xs:minLength value="1"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+
+<!--root-->
+<xs:element name="club">
+<xs:complexType>
+<xs:sequence>
+<xs:element name="categories" >
+<xs:complexType>
+<xs:sequence>
+
+<xs:element name="categorie" maxOccurs="unbounded">
+<xs:complexType>
+<xs:attribute name="id" type="categorieId" use="required"/>
+<xs:attribute name="libelle" type="attributs" use="required"/>
+</xs:complexType>
+</xs:element>
+</xs:sequence>
+</xs:complexType>
+</xs:element>
+
+<xs:element name="membres" >
+<xs:complexType>
+<xs:sequence>
+<xs:element name="membre" maxOccurs="unbounded" >
+<xs:complexType>
+
+<xs:sequence>
+<xs:element name="nom" type="attributs"/>
+<xs:element name="prenom" type="attributs" />
+<xs:element name="email" type="email" />
+</xs:sequence>
+<xs:attribute name="id" type="membreId"  use="required"/>
+<xs:attribute name="categorieRef" type="xs:IDREF"  use="required"/>
+</xs:complexType>
+</xs:element>
+</xs:sequence>
+
+</xs:complexType>
+</xs:element>
+<xs:element name="concours">
+<xs:complexType>
+<xs:sequence>
+<xs:element name="concour" maxOccurs="unbounded">
+<xs:complexType>
+<xs:sequence>
+<xs:element name="titre" type="attributs" />
+<xs:element name="participants">
+<xs:complexType>
+<xs:sequence>
+<xs:element name="participant" maxOccurs="unbounded">
+<xs:complexType>
+<xs:sequence>
+<xs:element name="complexite" type="complexite" />
+<xs:element name="tempsExecution" type="tempExecut" />
+</xs:sequence>
+<xs:attribute name="membreRef" type="xs:IDREF" use="required" />
+</xs:complexType>
+</xs:element>
+</xs:sequence>
+</xs:complexType>
+</xs:element>
+</xs:sequence>
+<xs:attribute name="id" type="concourId" use="required" />
+<xs:attribute name="categorieRef" type="xs:IDREF" use="required" />
+<xs:attribute name="date" type="xs:date" use="required" />
+<xs:attribute name="coefficient" type="coefficient" use="required" />
+</xs:complexType>
+</xs:element>
+</xs:sequence>
+</xs:complexType>
+</xs:element>
+</xs:sequence>
+<xs:attribute name="nom" type="attributs" use="required"/>
+</xs:complexType>
+</xs:element>
+</xs:schema>
